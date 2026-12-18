@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261218-023258-C1D1-ProjectivePlanesMaximizeMeanLaplacianGap",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "563386e8b43bc24849ef0fe528f9cdd0bdba291a7116fc02cb5ea8d5e8e5e4f0",
+      "source": {
+        "revision": "abd54e80a5f05183aba88c65c61056db94d3a43e",
+        "path": "README.md",
+        "sha256": "fed150484060f12e41c5ce74b8ec559048833dfbe1ed28ded0bfd962d02683ca",
+        "authors": [
+          "Yuhan Guo",
+          "Dong Zhang"
+        ],
+        "locator": "arXiv:2509.06247v2, Section 4, Question 2, p. 19",
+        "prior_credit": "Yuhan Guo and Dong Zhang posed the question. The Trureturing order-five counterexample has equal vertex and edge counts and therefore equal mean degree, with a strictly larger gap than the projective-plane incidence graph."
+      },
+      "reading": {
+        "en": {
+          "statement": "Are the incidence graphs of finite projective planes extremal for the spectral gap from the average of eigenvalues of the unnormalized graph Laplacian?\n\nFor a finite connected simple graph $G=(V,E)$, let $L_G=D_G-A_G$, where $D_G$ is the degree matrix and $A_G$ is the adjacency matrix. Define\n$$\n\\mu(G)=\\frac{\\operatorname{tr}(L_G)}{|V|}=\\frac{2|E|}{|V|},\\qquad\n\\gamma(G)=\\min_{\\lambda\\in\\sigma_{\\mathbb R}(L_G)}|\\lambda-\\mu(G)|.\n$$\nThe mean counts eigenvalues with multiplicity.\n\nFor each finite projective plane, let $I$ denote its point–line incidence graph. Let $G$ be any finite connected simple graph on at least three vertices with $\\mu(G)=\\mu(I)$. Does $\\gamma(G)\\leq\\gamma(I)$ always hold?",
+          "title": "Do finite projective-plane incidence graphs maximize the unnormalized Laplacian gap from the mean?",
+          "value": "Fixing the mean degree makes the extremal comparison quantitative. This tests whether projective-plane incidence graphs still maximize the gap when irregular connected competitors of that mean degree are allowed."
+        },
+        "zh": {
+          "statement": "对于图的非归一化拉普拉斯矩阵，有限射影平面的关联图是否使特征值与特征值平均值之间的谱间隙达到最大？\n\n设 $G=(V,E)$ 为有限连通简单图，令 $L_G=D_G-A_G$，其中 $D_G$ 为度矩阵，$A_G$ 为邻接矩阵。定义\n$$\n\\mu(G)=\\frac{\\operatorname{tr}(L_G)}{|V|}=\\frac{2|E|}{|V|},\\qquad\n\\gamma(G)=\\min_{\\lambda\\in\\sigma_{\\mathbb R}(L_G)}|\\lambda-\\mu(G)|.\n$$\n计算平均值时，特征值按重数计入。\n\n对每个有限射影平面，设 $I$ 为其点与直线的关联图。令 $G$ 为任意至少含三个顶点的有限连通简单图，并设 $\\mu(G)=\\mu(I)$。是否总有 $\\gamma(G)\\leq\\gamma(I)$？",
+          "title": "有限射影平面的关联图是否使非归一化拉普拉斯谱的均值间隙最大？",
+          "value": "固定平均度给出了可检验的极值比较。它考察允许平均度相同的非正则连通图参与比较时，射影平面关联图能否仍取得最大间隙。"
+        }
+      }
+    }
+  }
 }
