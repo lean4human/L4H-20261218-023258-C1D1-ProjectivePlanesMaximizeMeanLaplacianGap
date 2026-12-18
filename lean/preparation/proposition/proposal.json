@@ -1,0 +1,142 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each finite projective plane",
+      "id": "finite-projective-plane",
+      "lean_fragment": "∀ (P L V : Type) [Membership P L] [DecidableRel (fun (p : P) (l : L) => p ∈ l)]\n    [Fintype P] [Fintype L] [DecidableEq P] [DecidableEq L] [ProjectivePlane P L]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "its point–line incidence graph",
+      "id": "point-line-incidence",
+      "lean_fragment": "def guoZhangIncidenceAdj {P L : Type*} [Membership P L] : (P ⊕ L) → (P ⊕ L) → Prop\n  | .inl p, .inr l | .inr l, .inl p => p ∈ l\n  | _, _ => False\n\ndef guoZhangIncidenceGraph {P L : Type*} [Membership P L] : SimpleGraph (P ⊕ L) where\n  Adj := guoZhangIncidenceAdj\n  symm := ⟨by rintro (p | l) (p' | l') h <;> exact h⟩\n  loopless := ⟨by rintro (p | l) <;> exact id⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $G$ be any finite",
+      "id": "finite-competitor",
+      "lean_fragment": "[Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "simple graph on",
+      "id": "simple-competitor",
+      "lean_fragment": "(G : SimpleGraph V)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $G$ be any finite connected",
+      "id": "connected-competitor",
+      "lean_fragment": "G.Connected",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "on at least three vertices",
+      "id": "at-least-three-vertices",
+      "lean_fragment": "3 ≤ Fintype.card V",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$L_G=D_G-A_G$, where $D_G$ is the degree matrix and $A_G$ is the adjacency matrix.",
+      "id": "unnormalized-laplacian",
+      "lean_fragment": "G.lapMatrix ℝ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mu(G)=\\frac{\\operatorname{tr}(L_G)}{|V|}=\\frac{2|E|}{|V|},",
+      "id": "trace-mean",
+      "lean_fragment": "(G.lapMatrix ℝ).trace / Fintype.card V",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The mean counts eigenvalues with multiplicity.",
+      "id": "eigenvalue-multiplicity",
+      "lean_fragment": "(G.lapMatrix ℝ).trace / Fintype.card V",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\gamma(G)=\\min_{\\lambda\\in\\sigma_{\\mathbb R}(L_G)}|\\lambda-\\mu(G)|.",
+      "id": "real-spectral-gap",
+      "lean_fragment": "IsLeast ((fun t => |t - guoZhangLaplacianMean G|) '' spectrum ℝ (G.lapMatrix ℝ)) g",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $\\mu(G)=\\mu(I)$.",
+      "id": "equal-mean",
+      "lean_fragment": "guoZhangLaplacianMean I = guoZhangLaplacianMean G →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $\\gamma(G)\\leq\\gamma(I)$ always hold?",
+      "id": "gap-comparison",
+      "lean_fragment": "∀ a b : ℝ, guoZhangHasLaplacianGap I a → guoZhangHasLaplacianGap G b → b ≤ a",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-abd54e80a5f05183aba88c65c61056db94d3a43e",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement makes the comparison class explicit and includes irregular graphs. Trureturing's order-five counterexample has 62 vertices and 186 edges, as does the incidence graph, giving a mean degree of six for each. Its gap is three, strictly greater than the incidence graph's gap of the square root of five.",
+      "credit": "Yuhan Guo and Dong Zhang posed Question 2 in Finite projective planes meet spectral gaps, arXiv:2509.06247v2, dated 30 September 2025, Section 4, p. 19. Theorem 1 and Proposition 2 give the adjacency background. Trureturing Issue 45078 records preregistration, and the pinned Trureturing Lean theorem result establishes the prior refutation.",
+      "motivation": "Question 2 asks whether finite projective-plane incidence graphs maximize the gap from the mean of the unnormalized Laplacian eigenvalues. The frozen reading compares each plane incidence graph with any finite connected simple graph on at least three vertices with the same mean degree. The unnormalized Laplacian is the degree matrix minus the adjacency matrix. The mean is the trace divided by the vertex count, so eigenvalues count with multiplicity. The gap is the smallest absolute distance of a real eigenvalue from that mean. The question asks whether the competitor's gap is at most the plane's. Question 1 asks for exact suprema of the normalized Laplacian gap from one over regular and minimum-degree classes when the associated projective-plane order does not exist.",
+      "statement": "Are the incidence graphs of finite projective planes extremal for the spectral gap from the average of eigenvalues of the unnormalized graph Laplacian?\n\nFor a finite connected simple graph $G=(V,E)$, let $L_G=D_G-A_G$, where $D_G$ is the degree matrix and $A_G$ is the adjacency matrix. Define\n$$\n\\mu(G)=\\frac{\\operatorname{tr}(L_G)}{|V|}=\\frac{2|E|}{|V|},\\qquad\n\\gamma(G)=\\min_{\\lambda\\in\\sigma_{\\mathbb R}(L_G)}|\\lambda-\\mu(G)|.\n$$\nThe mean counts eigenvalues with multiplicity.\n\nFor each finite projective plane, let $I$ denote its point–line incidence graph. Let $G$ be any finite connected simple graph on at least three vertices with $\\mu(G)=\\mu(I)$. Does $\\gamma(G)\\leq\\gamma(I)$ always hold?",
+      "title": "Do finite projective-plane incidence graphs maximize the unnormalized Laplacian gap from the mean?"
+    },
+    "zh": {
+      "contribution": "形式化陈述明确了比较范围，允许非正则图。Trureturing 给出的反例与五阶射影平面的关联图各有 62 个顶点和 186 条边，因此平均度均为六。反例的间隙为三，严格大于关联图的间隙，即五的平方根。",
+      "credit": "Yuhan Guo 和 Dong Zhang 在 2025 年 9 月 30 日发布的《Finite projective planes meet spectral gaps》（arXiv:2509.06247v2）第 4 节第 19 页提出第 2 问。定理 1 和命题 2 提供邻接矩阵谱的背景。Trureturing 议题 45078 记录了预登记，固定版本中的 Lean 定理 result 给出了已有的否证。",
+      "motivation": "第 2 问询问有限射影平面的点线关联图能否使非归一化拉普拉斯矩阵的谱相对于均值的间隙最大。冻结版本将每个平面的关联图与所有平均度相同、至少有三个顶点的有限连通简单图比较。非归一化拉普拉斯矩阵是度数矩阵减去邻接矩阵。均值是矩阵的迹除以顶点数，因此特征值按重数计入。间隙是实特征值到该均值的最小绝对距离。问题是比较图的间隙是否总小于或等于关联图的间隙。 第 1 问则在不存在相应阶数的射影平面时，分别求正则图类和给定最小度下界的图类中归一化拉普拉斯谱到一的间隙上确界。",
+      "statement": "对于图的非归一化拉普拉斯矩阵，有限射影平面的关联图是否使特征值与特征值平均值之间的谱间隙达到最大？\n\n设 $G=(V,E)$ 为有限连通简单图，令 $L_G=D_G-A_G$，其中 $D_G$ 为度矩阵，$A_G$ 为邻接矩阵。定义\n$$\n\\mu(G)=\\frac{\\operatorname{tr}(L_G)}{|V|}=\\frac{2|E|}{|V|},\\qquad\n\\gamma(G)=\\min_{\\lambda\\in\\sigma_{\\mathbb R}(L_G)}|\\lambda-\\mu(G)|.\n$$\n计算平均值时，特征值按重数计入。\n\n对每个有限射影平面，设 $I$ 为其点与直线的关联图。令 $G$ 为任意至少含三个顶点的有限连通简单图，并设 $\\mu(G)=\\mu(I)$。是否总有 $\\gamma(G)\\leq\\gamma(I)$？",
+      "title": "有限射影平面的关联图是否使非归一化拉普拉斯谱的均值间隙最大？"
+    }
+  },
+  "repository": "lean4human/L4H-20261218-023258-C1D1-ProjectivePlanesMaximizeMeanLaplacianGap",
+  "review_scope": {
+    "boundary_cases": "Graph orders below three and disconnected competitors are excluded. Order three is allowed by the size clause but cannot meet the plane's mean of at least three in a simple graph. The plane order is at least two. Repeated eigenvalues count in the mean and need only one representative for the minimum. A zero gap and equality between the two gaps are both permitted by the formulation.",
+    "correspondence": {
+      "conclusion": "The target is the affirmative bound for Question 2 under the explicit fixed-mean reading. For a the incidence gap and b the competitor gap, it concludes b ≤ a. The supplied order-five refutation shows that this proposition is false.",
+      "correspondence": "The frozen README states the conditioning and the exact direction of the comparison. Lean makes the reference graph a local definition, expresses equal means symmetrically, and uses the existence and uniqueness of least distances to represent the two gap values. The finite, nonempty, real symmetric matrices give actual gap witnesses for each eligible input.",
+      "definitions": "The target builds the incidence graph on the disjoint sum of points and lines, with cross edges exactly at incidences. It uses the real matrix D − A. Its trace divided by the number of vertices counts eigenvalues with multiplicity and also equals twice the edge count divided by the vertex count. IsLeast on the image of the real spectrum under absolute distance from that mean specifies the attained minimum.",
+      "hypotheses": "For each finite projective plane and each finite simple graph G, the equation fixes G's mean at the incidence mean. That mean is q + 1 for a plane of order q. G must be connected and have at least three vertices. The plane axioms make I connected. Finiteness and decidability instances implement the finite structures without imposing an extra graph-theoretic condition.",
+      "reviewer": "site-review-cFAKbvkXhMf5CfOXNsYQRvZUPlN4Fzi33_od7IKwLYs",
+      "scope": "The paper's Question 2 does not specify how competitor degrees are constrained. The frozen registration chooses equal mean and permits irregular graphs, arbitrary eligible sizes and arbitrary graph structure. For regular degree q + 1, D is scalar and the adjacency gap from zero agrees with this gap, so Theorem 1 gives the bound and Proposition 2 supplies the incidence spectrum and gap equal to the square root of q. For irregular graphs D need not be scalar and Theorem 1 does not give the fixed-mean comparison. Question 1 instead asks for the exact suprema of the normalized Laplacian gap from one over the d-regular class and the minimum-degree-at-least-d class when d ≥ 3 and d − 1 is not an order of a finite projective plane. Its follow-on conjecture concerns incidence graphs of designs.",
+      "source_statement": "Guo and Zhang, Finite projective planes meet spectral gaps, arXiv:2509.06247v2 (30 September 2025), §4 Question 2, p. 19, asks whether finite projective planes are extremal for the unnormalized Laplacian gap from the average eigenvalue. Section 2 supplies the standing finite connected simple graph convention with at least three vertices. Section 2.1 Definition 1 identifies the point–line incidence graph."
+    },
+    "dependencies": "The target imports Mathlib and defines its own mean, gap and incidence helpers. The pinned Trureturing file at commit f756fd7a6fd9869b09ad875b9114a42b6a8d663d publicly exports D5.S3.Combinatorics.Graph.SpectralBounds.GuoZhangLaplacianGapRefutation.result at line 765, with type ¬ D5.S3.Combinatorics.Graph.SpectralBounds.GuoZhangLaplacianGapRefutation.claim. The registered link at line 741 lands on the private concrete witness cited in that result's proof. The upstream claim additionally assumes connectedness for I, balanced sides for both graphs, equal vertex count and equal edge count. To specialize the frozen affirmative claim to those premises, equal counts give equal trace means by laplacianMean_eq, the incidence cardinality is at least three, and unfolding the helper definitions gives the same incidence construction and attained-gap predicates. The public result then yields a contradiction. The named theorem can be referenced after importing its module. This review checked the source declaration and proof text. https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/Graph/SpectralBounds/GuoZhangLaplacianGapRefutation.lean#L765",
+    "domains": "Point, line and competitor vertex types are finite, and the real Laplacian is indexed by the corresponding vertex type. Cardinalities and degrees are natural numbers, and the means, spectral values and gaps are real numbers. Finite structures can be represented on types in Lean's lowest universe without changing the comparison.",
+    "nonvacuity": "Each incidence graph itself is an admissible competitor. The supplied upstream witness uses an order-five plane and an irregular connected competitor. Both have 62 vertices, 186 edges and a balanced bipartition of 31 vertices per side. The mean is six on both graphs. The plane gap is the square root of five and the competitor's gap is three. The latter uses eigenvalue three from peripheral twins and exclusion of the interval (3, 12).",
+    "preparer": "site-publication-abd54e80a5f05183aba88c65c61056db94d3a43e",
+    "reviewer": "site-review-cFAKbvkXhMf5CfOXNsYQRvZUPlN4Fzi33_od7IKwLYs",
+    "source_sha256": "fed150484060f12e41c5ce74b8ec559048833dfbe1ed28ded0bfd962d02683ca",
+    "target_digest": "563386e8b43bc24849ef0fe528f9cdd0bdba291a7116fc02cb5ea8d5e8e5e4f0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yuhan Guo",
+      "Dong Zhang"
+    ],
+    "locator": "arXiv:2509.06247v2, Section 4, Question 2, p. 19",
+    "path": "README.md",
+    "prior_credit": "Yuhan Guo and Dong Zhang posed the question. The Trureturing order-five counterexample has equal vertex and edge counts and therefore equal mean degree, with a strictly larger gap than the projective-plane incidence graph.",
+    "revision": "abd54e80a5f05183aba88c65c61056db94d3a43e",
+    "sha256": "fed150484060f12e41c5ce74b8ec559048833dfbe1ed28ded0bfd962d02683ca"
+  },
+  "source_digest": "fed150484060f12e41c5ce74b8ec559048833dfbe1ed28ded0bfd962d02683ca",
+  "sources": {
+    "README.md": {
+      "sha256": "fed150484060f12e41c5ce74b8ec559048833dfbe1ed28ded0bfd962d02683ca"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix SimpleGraph Configuration\n\nnoncomputable def guoZhangLaplacianMean {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] : ℝ :=\n  (G.lapMatrix ℝ).trace / Fintype.card V\n\ndef guoZhangHasLaplacianGap {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (g : ℝ) : Prop :=\n  IsLeast ((fun t => |t - guoZhangLaplacianMean G|) '' spectrum ℝ (G.lapMatrix ℝ)) g\n\ndef guoZhangIncidenceAdj {P L : Type*} [Membership P L] : (P ⊕ L) → (P ⊕ L) → Prop\n  | .inl p, .inr l | .inr l, .inl p => p ∈ l\n  | _, _ => False\n\ndef guoZhangIncidenceGraph {P L : Type*} [Membership P L] : SimpleGraph (P ⊕ L) where\n  Adj := guoZhangIncidenceAdj\n  symm := ⟨by rintro (p | l) (p' | l') h <;> exact h⟩\n  loopless := ⟨by rintro (p | l) <;> exact id⟩\n\ninstance guoZhangIncidenceDecidable {P L : Type*} [Membership P L]\n    [DecidableRel (fun (p : P) (l : L) => p ∈ l)] :\n    DecidableRel (guoZhangIncidenceGraph (P := P) (L := L)).Adj\n  | .inl p, .inr l | .inr l, .inl p => inferInstanceAs (Decidable (p ∈ l))\n  | .inl _, .inl _ | .inr _, .inr _ => isFalse id\n\ndef wishpool_target_prop : Prop :=\n  ∀ (P L V : Type) [Membership P L] [DecidableRel (fun (p : P) (l : L) => p ∈ l)]\n    [Fintype P] [Fintype L] [DecidableEq P] [DecidableEq L] [ProjectivePlane P L]\n    [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    let I := guoZhangIncidenceGraph (P := P) (L := L)\n    G.Connected → 3 ≤ Fintype.card V →\n    guoZhangLaplacianMean I = guoZhangLaplacianMean G →\n    ∀ a b : ℝ, guoZhangHasLaplacianGap I a → guoZhangHasLaplacianGap G b → b ≤ a\n",
+    "state": "preparing",
+    "target_digest": "563386e8b43bc24849ef0fe528f9cdd0bdba291a7116fc02cb5ea8d5e8e5e4f0"
+  },
+  "target_id": "proposition"
+}
