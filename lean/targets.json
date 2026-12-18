@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "563386e8b43bc24849ef0fe528f9cdd0bdba291a7116fc02cb5ea8d5e8e5e4f0",
-      "source": {
-        "revision": "abd54e80a5f05183aba88c65c61056db94d3a43e",
-        "path": "README.md",
-        "sha256": "fed150484060f12e41c5ce74b8ec559048833dfbe1ed28ded0bfd962d02683ca",
-        "authors": [
-          "Yuhan Guo",
-          "Dong Zhang"
-        ],
-        "locator": "arXiv:2509.06247v2, Section 4, Question 2, p. 19",
-        "prior_credit": "Yuhan Guo and Dong Zhang posed the question. The Trureturing order-five counterexample has equal vertex and edge counts and therefore equal mean degree, with a strictly larger gap than the projective-plane incidence graph."
-      },
       "reading": {
         "en": {
           "statement": "Are the incidence graphs of finite projective planes extremal for the spectral gap from the average of eigenvalues of the unnormalized graph Laplacian?\n\nFor a finite connected simple graph $G=(V,E)$, let $L_G=D_G-A_G$, where $D_G$ is the degree matrix and $A_G$ is the adjacency matrix. Define\n$$\n\\mu(G)=\\frac{\\operatorname{tr}(L_G)}{|V|}=\\frac{2|E|}{|V|},\\qquad\n\\gamma(G)=\\min_{\\lambda\\in\\sigma_{\\mathbb R}(L_G)}|\\lambda-\\mu(G)|.\n$$\nThe mean counts eigenvalues with multiplicity.\n\nFor each finite projective plane, let $I$ denote its point–line incidence graph. Let $G$ be any finite connected simple graph on at least three vertices with $\\mu(G)=\\mu(I)$. Does $\\gamma(G)\\leq\\gamma(I)$ always hold?",
@@ -36,7 +23,44 @@
           "title": "有限射影平面的关联图是否使非归一化拉普拉斯谱的均值间隙最大？",
           "value": "固定平均度给出了可检验的极值比较。它考察允许平均度相同的非正则连通图参与比较时，射影平面关联图能否仍取得最大间隙。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Graph orders below three and disconnected competitors are excluded. Order three is allowed by the size clause but cannot meet the plane's mean of at least three in a simple graph. The plane order is at least two. Repeated eigenvalues count in the mean and need only one representative for the minimum. A zero gap and equality between the two gaps are both permitted by the formulation.",
+        "correspondence": {
+          "conclusion": "The target is the affirmative bound for Question 2 under the explicit fixed-mean reading. For a the incidence gap and b the competitor gap, it concludes b ≤ a. The supplied order-five refutation shows that this proposition is false.",
+          "correspondence": "The frozen README states the conditioning and the exact direction of the comparison. Lean makes the reference graph a local definition, expresses equal means symmetrically, and uses the existence and uniqueness of least distances to represent the two gap values. The finite, nonempty, real symmetric matrices give actual gap witnesses for each eligible input.",
+          "definitions": "The target builds the incidence graph on the disjoint sum of points and lines, with cross edges exactly at incidences. It uses the real matrix D − A. Its trace divided by the number of vertices counts eigenvalues with multiplicity and also equals twice the edge count divided by the vertex count. IsLeast on the image of the real spectrum under absolute distance from that mean specifies the attained minimum.",
+          "hypotheses": "For each finite projective plane and each finite simple graph G, the equation fixes G's mean at the incidence mean. That mean is q + 1 for a plane of order q. G must be connected and have at least three vertices. The plane axioms make I connected. Finiteness and decidability instances implement the finite structures without imposing an extra graph-theoretic condition.",
+          "reviewer": "site-review-cFAKbvkXhMf5CfOXNsYQRvZUPlN4Fzi33_od7IKwLYs",
+          "scope": "The paper's Question 2 does not specify how competitor degrees are constrained. The frozen registration chooses equal mean and permits irregular graphs, arbitrary eligible sizes and arbitrary graph structure. For regular degree q + 1, D is scalar and the adjacency gap from zero agrees with this gap, so Theorem 1 gives the bound and Proposition 2 supplies the incidence spectrum and gap equal to the square root of q. For irregular graphs D need not be scalar and Theorem 1 does not give the fixed-mean comparison. Question 1 instead asks for the exact suprema of the normalized Laplacian gap from one over the d-regular class and the minimum-degree-at-least-d class when d ≥ 3 and d − 1 is not an order of a finite projective plane. Its follow-on conjecture concerns incidence graphs of designs.",
+          "source_statement": "Guo and Zhang, Finite projective planes meet spectral gaps, arXiv:2509.06247v2 (30 September 2025), §4 Question 2, p. 19, asks whether finite projective planes are extremal for the unnormalized Laplacian gap from the average eigenvalue. Section 2 supplies the standing finite connected simple graph convention with at least three vertices. Section 2.1 Definition 1 identifies the point–line incidence graph."
+        },
+        "dependencies": "The target imports Mathlib and defines its own mean, gap and incidence helpers. The pinned Trureturing file at commit f756fd7a6fd9869b09ad875b9114a42b6a8d663d publicly exports D5.S3.Combinatorics.Graph.SpectralBounds.GuoZhangLaplacianGapRefutation.result at line 765, with type ¬ D5.S3.Combinatorics.Graph.SpectralBounds.GuoZhangLaplacianGapRefutation.claim. The registered link at line 741 lands on the private concrete witness cited in that result's proof. The upstream claim additionally assumes connectedness for I, balanced sides for both graphs, equal vertex count and equal edge count. To specialize the frozen affirmative claim to those premises, equal counts give equal trace means by laplacianMean_eq, the incidence cardinality is at least three, and unfolding the helper definitions gives the same incidence construction and attained-gap predicates. The public result then yields a contradiction. The named theorem can be referenced after importing its module. This review checked the source declaration and proof text. https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/Graph/SpectralBounds/GuoZhangLaplacianGapRefutation.lean#L765",
+        "domains": "Point, line and competitor vertex types are finite, and the real Laplacian is indexed by the corresponding vertex type. Cardinalities and degrees are natural numbers, and the means, spectral values and gaps are real numbers. Finite structures can be represented on types in Lean's lowest universe without changing the comparison.",
+        "evidence": {
+          "audit_sha256": "fe6ac7cac3c92061b7c02f27266d66db68fc80ebd9109516c55f153c27ffec6b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "17383a07bbc52178931e7d63169a0232041463c01d50157c596535e9f83d5ac0"
+        },
+        "nonvacuity": "Each incidence graph itself is an admissible competitor. The supplied upstream witness uses an order-five plane and an irregular connected competitor. Both have 62 vertices, 186 edges and a balanced bipartition of 31 vertices per side. The mean is six on both graphs. The plane gap is the square root of five and the competitor's gap is three. The latter uses eigenvalue three from peripheral twins and exclusion of the interval (3, 12).",
+        "preparer": "site-publication-abd54e80a5f05183aba88c65c61056db94d3a43e",
+        "reviewer": "site-review-cFAKbvkXhMf5CfOXNsYQRvZUPlN4Fzi33_od7IKwLYs",
+        "source_sha256": "fed150484060f12e41c5ce74b8ec559048833dfbe1ed28ded0bfd962d02683ca",
+        "target_digest": "563386e8b43bc24849ef0fe528f9cdd0bdba291a7116fc02cb5ea8d5e8e5e4f0"
+      },
+      "source": {
+        "authors": [
+          "Yuhan Guo",
+          "Dong Zhang"
+        ],
+        "locator": "arXiv:2509.06247v2, Section 4, Question 2, p. 19",
+        "path": "README.md",
+        "prior_credit": "Yuhan Guo and Dong Zhang posed the question. The Trureturing order-five counterexample has equal vertex and edge counts and therefore equal mean degree, with a strictly larger gap than the projective-plane incidence graph.",
+        "revision": "abd54e80a5f05183aba88c65c61056db94d3a43e",
+        "sha256": "fed150484060f12e41c5ce74b8ec559048833dfbe1ed28ded0bfd962d02683ca"
+      },
+      "state": "ready",
+      "target_digest": "563386e8b43bc24849ef0fe528f9cdd0bdba291a7116fc02cb5ea8d5e8e5e4f0"
     }
   }
 }
